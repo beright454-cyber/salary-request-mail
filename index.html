@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Proposal - Subrata Mondal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&family=Noto+Sans+Bengali:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0314;
+            --glass-bg: rgba(23, 11, 41, 0.55);
+            --glass-border: rgba(236, 72, 153, 0.15);
+            --text-primary: #fdfafe;
+            --text-secondary: #c0b3cd;
+            --accent-pink: #ec4899;
+            --accent-purple: #a855f7;
+            --glow-pink: rgba(236, 72, 153, 0.25);
+            --glow-purple: rgba(168, 85, 247, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Noto Sans Bengali', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(236, 72, 153, 0.18) 0px, transparent 45%),
+                radial-gradient(at 85% 85%, rgba(168, 85, 247, 0.2) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: ambientMotion 12s ease infinite;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            overflow-x: hidden;
+        }
+
+        @keyframes ambientMotion {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphic Container */
+        .card-hub {
+            width: 100%;
+            max-width: 760px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 3rem;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6),
+                        0 0 50px -10px var(--glow-purple);
+            position: relative;
+        }
+
+        /* PREMIUM BANNER STYLE LOGO WITH RIGHT-TO-LEFT MARQUEE */
+        .logo-banner {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.12) 0%, rgba(168, 85, 247, 0.12) 100%);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 18px;
+            padding: 1.4rem 0;
+            margin-bottom: 2.5rem;
+            box-shadow: inset 0 0 20px rgba(236, 72, 153, 0.1), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .banner-text {
+            font-size: 2.6rem;
+            font-weight: 900; /* Ultra Bold/Black */
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            color: #ffffff;
+            text-shadow: 0 0 12px var(--accent-pink), 0 0 25px var(--accent-purple);
+            white-space: nowrap;
+            display: inline-block;
+            padding-left: 100%; /* Start outside the right edge */
+            animation: marqueeRightToLeft 12s linear infinite;
+        }
+
+        /* Continuous Right to Left Animation */
+        @keyframes marqueeRightToLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Header Info */
+        .meta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(236, 72, 153, 0.1);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .meta-party {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .meta-party strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-pink);
+            background: rgba(236, 72, 153, 0.08);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(0.9); opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        /* Language Switcher Tabs */
+        .tab-wrapper {
+            display: flex;
+            background: rgba(11, 3, 20, 0.4);
+            padding: 0.35rem;
+            border-radius: 14px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-trigger {
+            flex: 1;
+            padding: 0.85rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-trigger:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-trigger.active {
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Text Content Configuration */
+        .lang-panel {
+            display: none;
+            line-height: 1.9;
+            font-size: 1.08rem;
+            color: #eae5f0;
+            animation: fadeInLayout 0.4s ease forwards;
+        }
+
+        .lang-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeInLayout {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subject-box {
+            background: rgba(168, 85, 247, 0.06);
+            border-left: 4px solid var(--accent-purple);
+            padding: 1.2rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+            color: #dfb6ff;
+        }
+
+        p {
+            margin-bottom: 1.4rem;
+        }
+
+        strong, .bold-keyword {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .highlight-text {
+            color: var(--accent-pink);
+            font-weight: 900; /* Max Bold for specified target salary */
+            text-shadow: 0 0 8px rgba(236, 72, 153, 0.3);
+        }
+
+        .sign-area {
+            margin-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+        }
+
+        /* FLOATING INTERACTION CORNER ACTIONS (BOTTOM RIGHT) */
+        .corner-actions {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 9999;
+            animation: floatInButtons 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+        }
+
+        @keyframes floatInButtons {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            background: #120722;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .floating-btn svg {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        /* WhatsApp Floating Customization */
+        .f-wa { border-color: rgba(37, 211, 102, 0.3); }
+        .f-wa svg { fill: #25d366; }
+        .f-wa:hover {
+            background: #25d366;
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.6);
+        }
+        .f-wa:hover svg { fill: #0b0314; transform: scale(1.05); }
+
+        /* Mail Floating Customization */
+        .f-mail { border-color: rgba(236, 72, 153, 0.3); }
+        .f-mail svg { fill: var(--accent-pink); }
+        .f-mail:hover {
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%);
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+        }
+        .f-mail:hover svg { fill: #ffffff; transform: scale(1.05); }
+
+        /* Tooltip Box Configuration */
+        .floating-btn::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 70px;
+            background: rgba(18, 7, 34, 0.9);
+            color: #ffffff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            pointer-events: none;
+            font-weight: 600;
+        }
+
+        .floating-btn:hover::before {
+            opacity: 1;
+            visibility: visible;
+            right: 65px;
+        }
+
+        @media (max-width: 600px) {
+            .card-hub { padding: 1.8rem; }
+            .banner-text { font-size: 1.9rem; letter-spacing: 6px; }
+            .meta-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+            .tab-wrapper { flex-direction: column; gap: 0.3rem; }
+            .corner-actions { bottom: 1.5rem; right: 1.5rem; gap: 0.8rem; }
+            .floating-btn { width: 50px; height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-hub">
+    <!-- BRANDING ANIMATED LOGO BANNER STYLE (SCROLLING RIGHT TO LEFT) -->
+    <div class="logo-banner">
+        <div class="banner-text">Vinci Play &nbsp;&bull;&nbsp; Vinci Play &nbsp;&bull;&nbsp;</div>
+    </div>
+
+    <!-- Communication Pipeline Grid -->
+    <div class="meta-header">
+        <div class="meta-party">
+            <p style="margin:0"><strong>From:</strong> Subrata Mondal</p>
+            <p style="margin:0"><strong>To:</strong> Maciej Przybylski (Production Manager)</p>
+        </div>
+        <div class="status-badge">
+            <div class="live-dot"></div>
+            <span>Review Request</span>
+        </div>
+    </div>
+
+    <!-- Interface Navigation Controls -->
+    <div class="tab-wrapper">
+        <button class="tab-trigger active" onclick="triggerLanguageEngine('pl')">Polski</button>
+        <button class="tab-trigger" onclick="triggerLanguageEngine('en')">English</button>
+        <button class="tab-trigger" onclick="triggerLanguageEngine('bn')">বাংলা</button>
+    </div>
+
+    <!-- CONTENT FLOW MATRIX -->
+    
+    <!-- POLISH LAYOUT -->
+    <div id="pl" class="lang-panel active">
+        <div class="subject-box">Temat: Nawiązanie do rozmowy w sprawie stawki</div>
+        <p>Dzień dobry Panie <strong>Macieju</strong>,</p>
+        <p>Mam nadzieję, że u Pana wszystko w porządku.</p>
+        <p>Piszę w nawiązaniu do naszej <strong>wczorajszej rozmowy</strong> dotyczącej ewentualnej podwyżki stawki.</p>
+        <p>Jak Pan wie, pracuję w <strong>Vinci Play od 2021 roku</strong>. Przez te ostatnie lata zawsze z zaangażowaniem dbałem o najwyższy standard mojej pracy i wspierałem cele firmy.</p>
+        <p>Obecnie moja stawka godzinowa wynosi około <strong>22 PLN</strong>. Biorąc pod uwagę rosnące koszty życia, a także moje długoletnie doświadczenie i zaangażowanie, miałem nadzieję, że moglibyśmy dostosować moją stawkę do przedziału między <span class="highlight-text">26 a 28 PLN za godzinę</span>. Chciałbym podkreślić, że jest to jedynie moja <strong>szczera prośba i oczekiwanie</strong>, a nie kategoryczne żądanie.</p>
+        <p>Bardzo doceniam to, jak poważnie i życzliwie wysłuchał mnie Pan wczoraj. Jeśli firma doceni moją pracę i weźmie pod uwagę tę zmianę, byłaby to dla mnie ogromna pomoc i motywacja do dalszego dawania z siebie wszystkiego.</p>
+        <p>Jestem otwarty na dalszą rozmowę w dogodnym dla Pana czasie. Bardzo dziękuję za Pana czas i uwagę.</p>
+        <div class="sign-area">
+            <p style="margin:0; color:var(--text-secondary)">Z poważaniem,</p>
+            <strong style="font-size:1.2rem; color:var(--text-primary)">Subrata Mondal</strong>
+        </div>
+    </div>
+
+    <!-- ENGLISH LAYOUT -->
+    <div id="en" class="lang-panel">
+        <div class="subject-box">Subject: Follow-up regarding salary review request</div>
+        <p>Dear <strong>Maciej</strong>,</p>
+        <p>I hope this email finds you well.</p>
+        <p>I am writing to follow up on our <strong>conversation yesterday</strong> regarding a potential salary increase.</p>
+        <p>As you know, I have been working with <strong>Vinci Play since 2021</strong>. Over these past years, I have always dedicated myself to maintaining the highest standard of work and supporting the company’s goals.</p>
+        <p>Currently, my hourly rate is around <strong>22 PLN</strong>. Considering the increasing cost of living along with my long-term experience and commitment here, I was hoping if we could adjust my rate to somewhere between <span class="highlight-text">26 to 28 PLN per hour</span>. Please know that this is just a <strong>sincere expectation and a polite request</strong> from my side, rather than a strict demand.</p>
+        <p>I truly appreciate how seriously and positively you listened to me yesterday. If the company evaluates my work and considers this adjustment, it would be a huge help and a great motivation for me to keep giving my best.</p>
+        <p>I am always open to discussing this further at your convenience. Thank you very much for your time and consideration.</p>
+        <div class="sign-area">
+            <p style="margin:0; color:var(--text-secondary)">Best regards,</p>
+            <strong style="font-size:1.2rem; color:var(--text-primary)">Subrata Mondal</strong>
+        </div>
+    </div>
+
+    <!-- BENGALI LAYOUT -->
+    <div id="bn" class="lang-panel">
+        <div class="subject-box">বিষয়: স্যালারি বৃদ্ধির বিষয়ে বিনীত আবেদন।</div>
+        <p>প্রিয় <strong>Maciej</strong>,</p>
+        <p>আশা করি আপনি ভালো আছেন।</p>
+        <p>গতকাল আপনার সাথে আমার স্যালারি বাড়ানোর বিষয়ে যে কথা হয়েছিল, সেই <strong>আলোচনার সূত্র ধরেই</strong> আমি এই ইমেইলটি লিখছি।</p>
+        <p>আমি <strong>২০২১ সাল</strong> থেকে <strong>Vinci Play</strong> কোম্পানিতে অত্যন্ত নিষ্ঠার সাথে কাজ করে আসছি। এই দীর্ঘ সময়ে আমি সবসময় কাজের সর্বোচ্চ মান বজায় রাখতে এবং কোম্পানির লক্ষ্য অর্জনে আমার সেরাটা দেওয়ার চেষ্টা করেছি।</p>
+        <p>বর্তমানে আমার প্রতি ঘণ্টার রেট <strong>২২ PLN</strong>-এর কাছাকাছি। বর্তমান জীবনযাত্রার খরচ বৃদ্ধি এবং এই কাজে আমার দীর্ঘদিনের অভিজ্ঞতা ও অবদানের কথা বিবেচনা করে, আমি যদি প্রতি ঘণ্টায় <span class="highlight-text">২৬ থেকে ২৮ PLN</span>-এর মতো একটি রেট আশা করতে পারি, তবে তা আমার জন্য খুবই সহায়ক হতো। এটি সম্পূর্ণই আমার একটি <strong>বিনীত প্রত্যাশা ও অনুরোধ</strong>, কোনো চাপ বা দাবি নয়।</p>
+        <p>গতকাল আপনি বিষয়টি যেভাবে গুরুত্ব সহকারে এবং ইতিবাচকভাবে শুনেছেন, তার জন্য আমি আন্তরিকভাবে কৃতজ্ঞ। কোম্পানি যদি আমার কাজের মূল্যায়ন করে এই বিষয়টি বিবেচনা করে, তবে তা আমাকে ভবিষ্যতে আরও ভালো করতে উৎসাহিত করবে।</p>
+        <p>এই বিষয়ে যেকোনো আলোচনার জন্য আমি প্রস্তুত আছি। আপনার মূল্যবান সময়ের জন্য ধন্যবাদ।</p>
+        <div class="sign-area">
+            <p style="margin:0; color:var(--text-secondary)">বিনীত,</p>
+            <strong style="font-size:1.2rem; color:var(--text-primary)">Subrata Mondal</strong>
+        </div>
+    </div>
+</div>
+
+<!-- FLOATING INTERACTION HUB (BOTTOM RIGHT CORNER) -->
+<div class="corner-actions">
+    <!-- WhatsApp Integration -->
+    <a href="https://wa.me/48510820441" target="_blank" class="floating-btn f-wa" data-tooltip="WhatsApp Chat">
+        <svg viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.66.986 3.288 1.48 4.795 1.481 5.429 0 9.85-4.413 9.853-9.84 0-2.63-1.022-5.101-2.877-6.958-1.854-1.855-4.324-2.877-6.954-2.877-5.433 0-9.854 4.415-9.857 9.841-.001 1.636.432 3.232 1.251 4.634l-.993 3.626 3.731-.977zm11.374-4.836c-.299-.149-1.765-.87-2.039-.971-.274-.102-.473-.151-.672.15-.199.299-.77.971-.944 1.171-.173.199-.347.225-.646.075-.3-.15-1.264-.465-2.408-1.485-.89-.793-1.492-1.773-1.666-2.072-.174-.3-.019-.462.13-.611.134-.134.3-.349.449-.523.15-.174.199-.299.299-.499.1-.2.05-.374-.025-.524-.075-.15-.672-1.62-.921-2.219-.242-.582-.487-.504-.672-.513-.173-.008-.373-.01-.573-.01-.2 0-.523.075-.797.374-.274.3-.1.997 0 2.218.1.12.3 2.143 1.954 3.32.392.279.792.445 1.133.553.757.241 1.445.207 1.989.126.606-.09 1.764-.721 2.013-1.417.249-.695.249-1.292.174-1.417-.075-.124-.274-.199-.573-.349z"/>
+        </svg>
+    </a>
+
+    <!-- Mail Integration -->
+    <a href="mailto:beright454@gmail.com" class="floating-btn f-mail" data-tooltip="Direct Email">
+        <svg viewBox="0 0 24 24">
+            <path d="M24 4.5v15c0 .85-.65 1.5-1.5 1.5H21V7.39l-9 5.65-9-5.65V21H1.5C.65 21 0 20.35 0 19.5v-15c0-.42.17-.8.45-1.07l11.55 7.25 11.55-7.25c.28.27.45.65.45 1.07z"/>
+        </svg>
+    </a>
+</div>
+
+<script>
+    function triggerLanguageEngine(langId) {
+        // Shutdown active viewport matrices
+        document.querySelectorAll('.lang-panel').forEach(panel => panel.classList.remove('active'));
+        document.querySelectorAll('.tab-trigger').forEach(btn => btn.classList.remove('active'));
+
+        // Ignite requested pipeline
+        document.getElementById(langId).classList.add('active');
+        
+        // Glow current selection
+        const targetBtn = Array.from(document.querySelectorAll('.tab-trigger'))
+                               .find(btn => btn.getAttribute('onclick').includes(langId));
+        if (targetBtn) targetBtn.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
